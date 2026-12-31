@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy New Year My Love ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #090018, #20002c, #5c123c);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    padding: 50px 20px;
+    max-width: 700px;
+    margin: auto;
+}
+
+h1 {
+    color: #ffb6d9;
+    font-size: 38px;
+    text-shadow: 0 0 20px #ff1493;
+    margin-bottom: 20px;
+}
+
+.heart {
+    font-size: 75px;
+    animation: beat 1s infinite;
+    margin: 20px;
+}
+
+@keyframes beat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+h2 {
+    color: #ffd6e7;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 17px;
+    line-height: 1.8;
+    margin: 15px 0;
+}
+
+button {
+    background: linear-gradient(45deg, #ff1493, #ff69b4);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-size: 17px;
+    cursor: pointer;
+    margin-top: 25px;
+    box-shadow: 0 0 20px #ff1493;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+#surat {
+    display: none;
+    margin-top: 30px;
+    padding: 25px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid #ff9acb;
+    border-radius: 20px;
+    animation: muncul 1s;
+}
+
+@keyframes muncul {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+footer {
+    margin-top: 40px;
+    color: #ffb6d9;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="container">
+
+    <h1>Happy New Year 2027 🎆</h1>
+
+    <div class="heart">❤️</div>
+
+    <h2>Untuk Kamu, Sayangku</h2>
+
+    <p>
+        Selamat Tahun Baru, cintaku ❤️
+    </p>
+
+    <p>
+        Terima kasih sudah menjadi bagian
+        dari cerita hidupku.
+        Semoga tahun ini membawa lebih banyak
+        kebahagiaan untuk kita.
+    </p>
+
+    <p>
+        Aku berharap kita selalu bersama,
+        saling menguatkan, saling memahami,
+        dan terus menciptakan kenangan indah.
+    </p>
+
+    <button onclick="bukaSurat()">
+        💌 Buka Surat Cinta
+    </button>
+
+    <div id="surat">
+
+        <h2>My Love ❤️</h2>
+
+        <p>
+            Sayang, di malam pergantian tahun ini
+            aku cuma ingin mengatakan sesuatu.
+        </p>
+
+        <p>
+            Terima kasih karena sudah hadir
+            dan membuat hari-hariku lebih berarti.
+            Aku tahu hubungan kita tidak selalu
+            sempurna, tetapi aku ingin kita
+            terus belajar menjadi lebih baik.
+        </p>
+
+        <p>
+            Di tahun 2027 ini, aku ingin lebih
+            banyak tertawa bersamamu, lebih banyak
+            memahami kamu, dan selalu ada
+            ketika kamu membutuhkan seseorang.
+        </p>
+
+        <p>
+            Semoga semua impianmu tercapai.
+            Semoga kamu selalu bahagia.
+            Dan semoga aku masih menjadi orang
+            yang bisa membuatmu tersenyum.
+        </p>
+
+        <h2>
+            I LOVE YOU FOREVER ❤️
+        </h2>
+
+        <p>
+            365 hari baru, 365 kesempatan baru,
+            dan semoga semuanya tetap bersama kamu.
+        </p>
+
+        <p>
+            Selamat Tahun Baru, Sayangku 🎆
+        </p>
+
+    </div>
+
+    <footer>
+        Dibuat dengan penuh cinta ❤️<br>
+        Untuk seseorang yang paling istimewa.
+    </footer>
+
+</div>
+
+<script>
+function bukaSurat() {
+    const surat = document.getElementById("surat");
+
+    if (surat.style.display === "block") {
+        surat.style.display = "none";
+    } else {
+        surat.style.display = "block";
+    }
+}
+
+// Animasi kembang api sederhana
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+resize();
+window.addEventListener("resize", resize);
+
+let particles = [];
+
+function buatKembangApi() {
+    const x = Math.random() * canvas.width;
+    const y = Math.random() * canvas.height * 0.6;
+
+    const colors = [
+        "#ff69b4",
+        "#ffd700",
+        "#00ffff",
+        "#ff4500",
+        "#ffffff"
+    ];
+
+    const color = colors[
+        Math.floor(Math.random() * colors.length)
+    ];
+
+    for (let i = 0; i < 50; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 4 + 1;
+
+        particles.push({
+            x: x,
+            y: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 80,
+            color: color
+        });
+    }
+}
+
+function animasi() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    if (Math.random() < 0.04) {
+        buatKembangApi();
+    }
+
+    particles.forEach((p, i) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.025;
+        p.life--;
+
+        ctx.globalAlpha = p.life / 80;
+        ctx.fillStyle = p.color;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (p.life <= 0) {
+            particles.splice(i, 1);
+        }
+    });
+
+    ctx.globalAlpha = 1;
+
+    requestAnimationFrame(animasi);
+}
+
+animasi();
+</script>
+
+</body>
+</html>
